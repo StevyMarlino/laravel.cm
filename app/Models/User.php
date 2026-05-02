@@ -19,6 +19,7 @@ use Filament\Models\Contracts\HasAvatar;
 use Filament\Models\Contracts\HasName;
 use Filament\Panel;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
@@ -30,6 +31,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Auth;
+use Laravel\Scout\Searchable;
 use Laravel\Socialite\Contracts\User as SocialUser;
 use Laravelcm\Gamify\Traits\Gamify;
 use Laravelcm\Subscriptions\Traits\HasPlanSubscriptions;
@@ -68,6 +70,13 @@ use Spatie\Permission\Traits\HasRoles;
  * @property-read Collection<int, SocialAccount> $providers
  */
 #[ObservedBy(UserObserver::class)]
+#[Hidden([
+    'password',
+    'remember_token',
+    'two_factor_recovery_codes',
+    'two_factor_secret',
+    'last_active_at',
+])]
 final class User extends Authenticatable implements FilamentUser, HasAvatar, HasCachedMediaInterface, HasMedia, HasName, MustVerifyEmail
 {
     use Gamify;
@@ -84,16 +93,9 @@ final class User extends Authenticatable implements FilamentUser, HasAvatar, Has
     use InteractsWithMedia;
     use Notifiable;
     use Reacts;
+    use Searchable;
 
     protected $guarded = [];
-
-    protected $hidden = [
-        'password',
-        'remember_token',
-        'two_factor_recovery_codes',
-        'two_factor_secret',
-        'last_active_at',
-    ];
 
     public static function findByEmailAddress(string $emailAddress): ?self
     {
@@ -121,6 +123,25 @@ final class User extends Authenticatable implements FilamentUser, HasAvatar, Has
         }
 
         return $user;
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function toSearchableArray(): array
+    {
+        return [
+            'id' => (string) $this->id,
+            'name' => $this->name,
+            'username' => $this->username,
+            'bio' => $this->bio,
+            'location' => $this->location,
+        ];
+    }
+
+    public function shouldBeSearchable(): bool
+    {
+        return $this->email_verified_at !== null && $this->notBanned();
     }
 
     public function hasProvider(string $provider): bool

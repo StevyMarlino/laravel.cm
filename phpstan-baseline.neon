@@ -1,300 +1,6 @@
 parameters:
 	ignoreErrors:
 		-
-			rawMessage: Binary operation "." between mixed and '/' results in an error.
-			identifier: binaryOp.invalid
-			count: 1
-			path: app-modules/database-migration/src/Commands/MigrateFilesToS3Command.php
-
-		-
-			rawMessage: Cannot access offset 'driver' on mixed.
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: app-modules/database-migration/src/Commands/MigrateFilesToS3Command.php
-
-		-
-			rawMessage: Cannot access offset 'root' on mixed.
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: app-modules/database-migration/src/Commands/MigrateFilesToS3Command.php
-
-		-
-			rawMessage: Binary operation "+" between mixed and 1 results in an error.
-			identifier: binaryOp.invalid
-			count: 1
-			path: app-modules/database-migration/src/Commands/ResetPostgresSequencesCommand.php
-
-		-
-			rawMessage: Cannot access property $column_name on mixed.
-			identifier: property.nonObject
-			count: 1
-			path: app-modules/database-migration/src/Commands/ResetPostgresSequencesCommand.php
-
-		-
-			rawMessage: Cannot access property $sequence_name on mixed.
-			identifier: property.nonObject
-			count: 1
-			path: app-modules/database-migration/src/Commands/ResetPostgresSequencesCommand.php
-
-		-
-			rawMessage: Cannot access property $table_name on mixed.
-			identifier: property.nonObject
-			count: 2
-			path: app-modules/database-migration/src/Commands/ResetPostgresSequencesCommand.php
-
-		-
-			rawMessage: 'Parameter #5 ...$values of function sprintf expects bool|float|int|string|null, mixed given.'
-			identifier: argument.type
-			count: 1
-			path: app-modules/database-migration/src/Commands/ResetPostgresSequencesCommand.php
-
-		-
-			rawMessage: Cannot access offset 'bucket' on mixed.
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: app-modules/database-migration/src/Commands/UpdateStorageUrlsCommand.php
-
-		-
-			rawMessage: Cannot access offset 'driver' on mixed.
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: app-modules/database-migration/src/Commands/UpdateStorageUrlsCommand.php
-
-		-
-			rawMessage: Cannot access offset 'region' on mixed.
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: app-modules/database-migration/src/Commands/UpdateStorageUrlsCommand.php
-
-		-
-			rawMessage: Cannot access offset 'root' on mixed.
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: app-modules/database-migration/src/Commands/UpdateStorageUrlsCommand.php
-
-		-
-			rawMessage: Cannot access offset 'url' on mixed.
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: app-modules/database-migration/src/Commands/UpdateStorageUrlsCommand.php
-
-		-
-			rawMessage: Cannot access property $id on mixed.
-			identifier: property.nonObject
-			count: 1
-			path: app-modules/database-migration/src/Commands/UpdateStorageUrlsCommand.php
-
-		-
-			rawMessage: 'Parameter #1 $string of function mb_rtrim expects string, mixed given.'
-			identifier: argument.type
-			count: 1
-			path: app-modules/database-migration/src/Commands/UpdateStorageUrlsCommand.php
-
-		-
-			rawMessage: 'Parameter #1 $string of function mb_trim expects string, mixed given.'
-			identifier: argument.type
-			count: 1
-			path: app-modules/database-migration/src/Commands/UpdateStorageUrlsCommand.php
-
-		-
-			rawMessage: 'Parameter #2 ...$values of function sprintf expects bool|float|int|string|null, mixed given.'
-			identifier: argument.type
-			count: 1
-			path: app-modules/database-migration/src/Commands/UpdateStorageUrlsCommand.php
-
-		-
-			rawMessage: 'Parameter #3 ...$values of function sprintf expects bool|float|int|string|null, mixed given.'
-			identifier: argument.type
-			count: 1
-			path: app-modules/database-migration/src/Commands/UpdateStorageUrlsCommand.php
-
-		-
-			rawMessage: 'Method Laravelcm\DatabaseMigration\Services\DatabaseMigrationService::getSourceTables() should return array<string> but returns array<mixed>.'
-			identifier: return.type
-			count: 1
-			path: app-modules/database-migration/src/Services/DatabaseMigrationService.php
-
-		-
-			rawMessage: Cannot access offset 'address' on mixed.
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 2
-			path: app-modules/database-migration/src/Services/SshTunnelService.php
-
-		-
-			rawMessage: Cannot access offset 'bash' on mixed.
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: app-modules/database-migration/src/Services/SshTunnelService.php
-
-		-
-			rawMessage: Cannot access offset 'bind_address' on mixed.
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: app-modules/database-migration/src/Services/SshTunnelService.php
-
-		-
-			rawMessage: Cannot access offset 'bind_port' on mixed.
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: app-modules/database-migration/src/Services/SshTunnelService.php
-
-		-
-			rawMessage: Cannot access offset 'executables' on mixed.
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 3
-			path: app-modules/database-migration/src/Services/SshTunnelService.php
-
-		-
-			rawMessage: Cannot access offset 'hostname' on mixed.
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: app-modules/database-migration/src/Services/SshTunnelService.php
-
-		-
-			rawMessage: Cannot access offset 'local' on mixed.
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 5
-			path: app-modules/database-migration/src/Services/SshTunnelService.php
-
-		-
-			rawMessage: Cannot access offset 'nc' on mixed.
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: app-modules/database-migration/src/Services/SshTunnelService.php
-
-		-
-			rawMessage: Cannot access offset 'options' on mixed.
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: app-modules/database-migration/src/Services/SshTunnelService.php
-
-		-
-			rawMessage: Cannot access offset 'port' on mixed.
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 4
-			path: app-modules/database-migration/src/Services/SshTunnelService.php
-
-		-
-			rawMessage: Cannot access offset 'remote' on mixed.
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 2
-			path: app-modules/database-migration/src/Services/SshTunnelService.php
-
-		-
-			rawMessage: Cannot access offset 'ssh' on mixed.
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 6
-			path: app-modules/database-migration/src/Services/SshTunnelService.php
-
-		-
-			rawMessage: Cannot access offset 'user' on mixed.
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: app-modules/database-migration/src/Services/SshTunnelService.php
-
-		-
-			rawMessage: Cannot access offset 'verbosity' on mixed.
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: app-modules/database-migration/src/Services/SshTunnelService.php
-
-		-
-			rawMessage: 'Parameter #1 $channel of static method Illuminate\Log\LogManager::channel() expects string|null, mixed given.'
-			identifier: argument.type
-			count: 1
-			path: app-modules/database-migration/src/Services/SshTunnelService.php
-
-		-
-			rawMessage: 'Parameter #1 $config of method Laravelcm\DatabaseMigration\Services\SshTunnelService::buildIdentityOption() expects array, mixed given.'
-			identifier: argument.type
-			count: 1
-			path: app-modules/database-migration/src/Services/SshTunnelService.php
-
-		-
-			rawMessage: 'Parameter #1 $duration of static method Illuminate\Support\Sleep::usleep() expects int, mixed given.'
-			identifier: argument.type
-			count: 2
-			path: app-modules/database-migration/src/Services/SshTunnelService.php
-
-		-
-			rawMessage: 'Parameter #10 ...$values of function sprintf expects bool|float|int|string|null, mixed given.'
-			identifier: argument.type
-			count: 1
-			path: app-modules/database-migration/src/Services/SshTunnelService.php
-
-		-
-			rawMessage: 'Parameter #11 ...$values of function sprintf expects bool|float|int|string|null, mixed given.'
-			identifier: argument.type
-			count: 1
-			path: app-modules/database-migration/src/Services/SshTunnelService.php
-
-		-
-			rawMessage: 'Parameter #2 ...$values of function sprintf expects bool|float|int|string|null, mixed given.'
-			identifier: argument.type
-			count: 4
-			path: app-modules/database-migration/src/Services/SshTunnelService.php
-
-		-
-			rawMessage: 'Parameter #3 ...$values of function sprintf expects bool|float|int|string|null, mixed given.'
-			identifier: argument.type
-			count: 3
-			path: app-modules/database-migration/src/Services/SshTunnelService.php
-
-		-
-			rawMessage: 'Parameter #4 ...$values of function sprintf expects bool|float|int|string|null, mixed given.'
-			identifier: argument.type
-			count: 4
-			path: app-modules/database-migration/src/Services/SshTunnelService.php
-
-		-
-			rawMessage: 'Parameter #6 ...$values of function sprintf expects bool|float|int|string|null, mixed given.'
-			identifier: argument.type
-			count: 1
-			path: app-modules/database-migration/src/Services/SshTunnelService.php
-
-		-
-			rawMessage: 'Parameter #7 ...$values of function sprintf expects bool|float|int|string|null, mixed given.'
-			identifier: argument.type
-			count: 1
-			path: app-modules/database-migration/src/Services/SshTunnelService.php
-
-		-
-			rawMessage: 'Parameter #8 ...$values of function sprintf expects bool|float|int|string|null, mixed given.'
-			identifier: argument.type
-			count: 1
-			path: app-modules/database-migration/src/Services/SshTunnelService.php
-
-		-
-			rawMessage: 'Parameter #9 ...$values of function sprintf expects bool|float|int|string|null, mixed given.'
-			identifier: argument.type
-			count: 1
-			path: app-modules/database-migration/src/Services/SshTunnelService.php
-
-		-
-			rawMessage: 'Call to function property_exists() with $this(Laravelcm\Gamify\PointType) and ''payee'' will always evaluate to true.'
-			identifier: function.alreadyNarrowedType
-			count: 1
-			path: app-modules/gamify/src/PointType.php
-
-		-
-			rawMessage: Property Laravelcm\Gamify\PointType::$name has no type specified.
-			identifier: missingType.property
-			count: 1
-			path: app-modules/gamify/src/PointType.php
-
-		-
-			rawMessage: Property Laravelcm\Gamify\PointType::$payee has no type specified.
-			identifier: missingType.property
-			count: 1
-			path: app-modules/gamify/src/PointType.php
-
-		-
-			rawMessage: Property Laravelcm\Gamify\PointType::$points has no type specified.
-			identifier: missingType.property
-			count: 1
-			path: app-modules/gamify/src/PointType.php
-
-		-
 			rawMessage: 'Parameter #1 $spamReport of class App\Notifications\ReportedSpamToTelegram constructor expects App\Models\SpamReport, Illuminate\Database\Eloquent\Model given.'
 			identifier: argument.type
 			count: 1
@@ -328,12 +34,6 @@ parameters:
 			rawMessage: 'Parameter #1 $callback of method Illuminate\Database\Eloquent\Builder<Illuminate\Database\Eloquent\Model>::each() expects callable(Illuminate\Database\Eloquent\Model, int): mixed, Closure(iterable|Spatie\Sitemap\Contracts\Sitemapable|Spatie\Sitemap\Tags\Url|string): void given.'
 			identifier: argument.type
 			count: 1
-			path: app/Console/Commands/Sitemap/GenerateArticlesSitemapCommand.php
-
-		-
-			rawMessage: 'Parameter #1 $callback of method Illuminate\Database\Eloquent\Builder<Illuminate\Database\Eloquent\Model>::each() expects callable(Illuminate\Database\Eloquent\Model, int): mixed, Closure(iterable|Spatie\Sitemap\Contracts\Sitemapable|Spatie\Sitemap\Tags\Url|string): void given.'
-			identifier: argument.type
-			count: 1
 			path: app/Console/Commands/Sitemap/GenerateDiscussionsSitemapCommand.php
 
 		-
@@ -349,18 +49,6 @@ parameters:
 			path: app/Filters/Thread/SortByFilter.php
 
 		-
-			rawMessage: 'Property Laravelcm\Gamify\PointType::$subject (Illuminate\Database\Eloquent\Model|null) does not accept mixed.'
-			identifier: assign.propertyType
-			count: 1
-			path: app/Gamify/Points/AddPhone.php
-
-		-
-			rawMessage: 'Property Laravelcm\Gamify\PointType::$subject (Illuminate\Database\Eloquent\Model|null) does not accept mixed.'
-			identifier: assign.propertyType
-			count: 1
-			path: app/Gamify/Points/AddSocialLinks.php
-
-		-
 			rawMessage: 'Call to an undefined method App\Models\User::createToken().'
 			identifier: method.notFound
 			count: 1
@@ -369,30 +57,18 @@ parameters:
 		-
 			rawMessage: 'Call to an undefined method App\Models\User::tokens().'
 			identifier: method.notFound
-			count: 2
-			path: app/Http/Controllers/Api/Auth/LoginController.php
-
-		-
-			rawMessage: 'Cannot call method currentAccessToken() on App\Models\User|null.'
-			identifier: method.nonObject
-			count: 2
-			path: app/Http/Controllers/Api/Auth/LoginController.php
-
-		-
-			rawMessage: Negated boolean expression is always false.
-			identifier: booleanNot.alwaysFalse
 			count: 1
 			path: app/Http/Controllers/Api/Auth/LoginController.php
 
 		-
-			rawMessage: 'Parameter #1 $string of function mb_strtolower expects string, mixed given.'
-			identifier: argument.type
-			count: 2
+			rawMessage: 'Call to an undefined method App\Models\User::currentAccessToken().'
+			identifier: method.notFound
+			count: 1
 			path: app/Http/Controllers/Api/Auth/LoginController.php
 
 		-
-			rawMessage: Property App\Models\User::$last_login_at is not writable.
-			identifier: assign.propertyReadOnly
+			rawMessage: 'Cannot call method delete() on class-string|object.'
+			identifier: method.nonObject
 			count: 1
 			path: app/Http/Controllers/Api/Auth/LoginController.php
 
@@ -473,12 +149,6 @@ parameters:
 			identifier: method.nonObject
 			count: 1
 			path: app/Http/Controllers/Api/Enterprise/PublicController.php
-
-		-
-			rawMessage: 'Parameter $reference of static method NotchPay\Payment::verify() expects string, mixed given.'
-			identifier: argument.type
-			count: 1
-			path: app/Http/Controllers/NotchPayCallBackController.php
 
 		-
 			rawMessage: Access to an undefined property Laravel\Socialite\Contracts\User::$avatar.
@@ -661,66 +331,6 @@ parameters:
 			path: app/Markdown/BaseExtension.php
 
 		-
-			rawMessage: 'Cannot call method getInfoWords() on class-string|object.'
-			identifier: method.nonObject
-			count: 1
-			path: app/Markdown/BaseExtension.php
-
-		-
-			rawMessage: 'Method App\Markdown\BaseExtension::bind() has parameter $environment with no type specified.'
-			identifier: missingType.parameter
-			count: 1
-			path: app/Markdown/BaseExtension.php
-
-		-
-			rawMessage: 'Method App\Markdown\BaseExtension::getContent() has parameter $node with no type specified.'
-			identifier: missingType.parameter
-			count: 1
-			path: app/Markdown/BaseExtension.php
-
-		-
-			rawMessage: 'Method App\Markdown\BaseExtension::getInfo() has parameter $node with no type specified.'
-			identifier: missingType.parameter
-			count: 1
-			path: app/Markdown/BaseExtension.php
-
-		-
-			rawMessage: 'Method App\Markdown\BaseExtension::getLanguage() has parameter $node with no type specified.'
-			identifier: missingType.parameter
-			count: 1
-			path: app/Markdown/BaseExtension.php
-
-		-
-			rawMessage: 'Method App\Markdown\BaseExtension::getLiteralContent() has parameter $node with no type specified.'
-			identifier: missingType.parameter
-			count: 1
-			path: app/Markdown/BaseExtension.php
-
-		-
-			rawMessage: 'Method App\Markdown\BaseExtension::getTheme() has parameter $node with no type specified.'
-			identifier: missingType.parameter
-			count: 1
-			path: app/Markdown/BaseExtension.php
-
-		-
-			rawMessage: 'Method App\Markdown\BaseExtension::isCodeNode() has parameter $node with no type specified.'
-			identifier: missingType.parameter
-			count: 1
-			path: app/Markdown/BaseExtension.php
-
-		-
-			rawMessage: 'Method App\Markdown\BaseExtension::makeTorchlightBlock() has parameter $node with no type specified.'
-			identifier: missingType.parameter
-			count: 1
-			path: app/Markdown/BaseExtension.php
-
-		-
-			rawMessage: 'Method App\Markdown\BaseExtension::renderNode() has parameter $node with no type specified.'
-			identifier: missingType.parameter
-			count: 1
-			path: app/Markdown/BaseExtension.php
-
-		-
 			rawMessage: 'Parameter #1 $haystack of static method Illuminate\Support\Str::startsWith() expects string, mixed given.'
 			identifier: argument.type
 			count: 1
@@ -737,12 +347,6 @@ parameters:
 			identifier: nullCoalesce.property
 			count: 1
 			path: app/Markdown/BaseExtension.php
-
-		-
-			rawMessage: 'Method App\Markdown\Extensions\TorchlightExtension::getLiteralContent() has parameter $node with no type specified.'
-			identifier: missingType.parameter
-			count: 1
-			path: app/Markdown/Extensions/TorchlightExtension.php
 
 		-
 			rawMessage: 'Offset 2 on array<string, mixed> in isset() does not exist.'
@@ -797,12 +401,6 @@ parameters:
 			identifier: argument.type
 			count: 1
 			path: app/Models/User.php
-
-		-
-			rawMessage: 'Parameter #1 $chatId of method NotificationChannels\Telegram\TelegramBase::to() expects int|string, mixed given.'
-			identifier: argument.type
-			count: 1
-			path: app/Notifications/ArticleSubmitted.php
 
 		-
 			rawMessage: 'Cannot call method replyAbleSubject() on Illuminate\Database\Eloquent\Model|null.'
@@ -871,12 +469,6 @@ parameters:
 			path: app/Notifications/PostThreadToTelegram.php
 
 		-
-			rawMessage: Using nullsafe property access on non-nullable type App\Models\User. Use -> instead.
-			identifier: nullsafe.neverNull
-			count: 4
-			path: app/Notifications/YouWereMentioned.php
-
-		-
 			rawMessage: 'Parameter #1 $name of static method Illuminate\Redis\RedisManager::connection() expects string|UnitEnum|null, mixed given.'
 			identifier: argument.type
 			count: 2
@@ -901,52 +493,10 @@ parameters:
 			path: app/helpers.php
 
 		-
-			rawMessage: 'Parameter #2 $string of function explode expects string, bool|string given.'
-			identifier: argument.type
-			count: 1
-			path: config/app.php
-
-		-
-			rawMessage: 'Parameter #1 $title of static method Illuminate\Support\Str::slug() expects string, bool|string given.'
-			identifier: argument.type
-			count: 1
-			path: config/database.php
-
-		-
 			rawMessage: Binary operation "." between mixed and '/@%%s' results in an error.
 			identifier: binaryOp.invalid
 			count: 1
 			path: config/markdown.php
-
-		-
-			rawMessage: 'Parameter #1 $title of static method Illuminate\Support\Str::slug() expects string, bool|string given.'
-			identifier: argument.type
-			count: 1
-			path: config/session.php
-
-		-
-			rawMessage: Variable $attributes on left side of ?? is never defined.
-			identifier: nullCoalesce.variable
-			count: 1
-			path: database/factories/ArticleFactory.php
-
-		-
-			rawMessage: Variable $attributes on left side of ?? is never defined.
-			identifier: nullCoalesce.variable
-			count: 1
-			path: database/factories/DiscussionFactory.php
-
-		-
-			rawMessage: Variable $attributes on left side of ?? is never defined.
-			identifier: nullCoalesce.variable
-			count: 1
-			path: database/factories/ReplyFactory.php
-
-		-
-			rawMessage: Variable $attributes on left side of ?? is never defined.
-			identifier: nullCoalesce.variable
-			count: 1
-			path: database/factories/ThreadFactory.php
 
 		-
 			rawMessage: Cannot access offset 'model_morph_key' on mixed.
@@ -991,13 +541,13 @@ parameters:
 			path: database/migrations/2021_09_14_172248_create_permission_tables.php
 
 		-
-			rawMessage: 'Parameter #1 $key of method Illuminate\Contracts\Cache\Repository::forget() expects string, mixed given.'
+			rawMessage: 'Parameter #1 $key of method Illuminate\Contracts\Cache\Repository::forget() expects string|UnitEnum, mixed given.'
 			identifier: argument.type
 			count: 1
 			path: database/migrations/2021_09_14_172248_create_permission_tables.php
 
 		-
-			rawMessage: 'Parameter #1 $name of method Illuminate\Cache\CacheManager::store() expects string|null, mixed given.'
+			rawMessage: 'Parameter #1 $name of method Illuminate\Cache\CacheManager::store() expects string|UnitEnum|null, mixed given.'
 			identifier: argument.type
 			count: 1
 			path: database/migrations/2021_09_14_172248_create_permission_tables.php

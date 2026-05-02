@@ -10,6 +10,7 @@ use App\Contracts\SpamReportableContract;
 use App\Contracts\SubscribeInterface;
 use App\Exceptions\CouldNotMarkReplyAsSolution;
 use App\Filters\Thread\ThreadFilters;
+use App\Models\Concerns\HasRenderedBody;
 use App\Models\Traits\HasAuthor;
 use App\Models\Traits\HasLocaleScope;
 use App\Models\Traits\HasPublicId;
@@ -38,6 +39,9 @@ use Illuminate\Support\Collection as SupportCollection;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use Laravel\Scout\Searchable;
+use Laravelcm\Sentinel\Contracts\Scannable;
+use Laravelcm\Sentinel\Traits\HasContentIssues;
 use Spatie\Feed\Feedable;
 use Spatie\Feed\FeedItem;
 
@@ -61,15 +65,17 @@ use Spatie\Feed\FeedItem;
  * @property-read Collection<int, Channel> $channels
  * @property-read Collection<int, Reply> $replies
  */
-final class Thread extends Model implements Feedable, ReactableInterface, ReplyInterface, SpamReportableContract, SubscribeInterface, Viewable
+final class Thread extends Model implements Feedable, ReactableInterface, ReplyInterface, Scannable, SpamReportableContract, SubscribeInterface, Viewable
 {
     use HasAuthor;
+    use HasContentIssues;
 
     /** @use HasFactory<ThreadFactory> */
     use HasFactory;
 
     use HasLocaleScope;
     use HasPublicId;
+    use HasRenderedBody;
     use HasReplies;
     use HasSlug;
     use HasSpamReports;
@@ -78,6 +84,7 @@ final class Thread extends Model implements Feedable, ReactableInterface, ReplyI
     use Notifiable;
     use Reactable;
     use RecordsActivity;
+    use Searchable;
 
     public const int FEED_PAGE_SIZE = 20;
 
@@ -91,12 +98,11 @@ final class Thread extends Model implements Feedable, ReactableInterface, ReplyI
     public static function resolutionTime(): bool|int
     {
         try {
-            // @phpstan-ignore-next-line
             return self::query()
                 ->join('replies', 'threads.solution_reply_id', '=', 'replies.id')
                 ->select(DB::raw('avg(datediff(replies.created_at, threads.created_at)) as duration'))
                 ->first()
-                ->duration;
+                ->duration; // @phpstan-ignore-line
         } catch (Exception $exception) {
             return false;
         }
@@ -107,6 +113,23 @@ final class Thread extends Model implements Feedable, ReactableInterface, ReplyI
         return self::with(['reactions'])->feedQuery()
             ->paginate(self::FEED_PAGE_SIZE)
             ->getCollection();
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function toSearchableArray(): array
+    {
+        return [
+            'id' => (string) $this->id,
+            'title' => $this->title,
+            'slug' => $this->slug,
+            'body' => mb_substr(md_to_text($this->body), 0, 5000),
+            'channels' => $this->channels->pluck('name')->toArray(),
+            'author' => $this->user->name,
+            'is_solved' => $this->isSolved(),
+            'created_at' => $this->created_at->timestamp,
+        ];
     }
 
     public function getRouteKeyName(): string
@@ -131,7 +154,7 @@ final class Thread extends Model implements Feedable, ReactableInterface, ReplyI
 
     public function excerpt(int $limit = 200): string
     {
-        return Str::limit(strip_tags((string) md_to_html($this->body)), $limit);
+        return Str::limit(md_to_text($this->body), $limit);
     }
 
     public function isSolutionReply(Reply $reply): bool

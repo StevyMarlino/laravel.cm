@@ -30,7 +30,7 @@ final class Index extends Component
         /** @var Collection<int, User> */
         return Cache::remember(
             key: 'top_authors',
-            ttl: now()->addWeeks(2),
+            ttl: now()->addWeek(),
             callback: fn (): Collection => User::query()
                 ->select(['id', 'name', 'username', 'avatar_type'])
                 ->whereHas('articles', function ($query): void {
@@ -50,7 +50,6 @@ final class Index extends Component
     public function render(): View
     {
         return view('livewire.pages.articles.index', [
-            // @phpstan-ignore-next-line
             'articles' => Article::with([
                 'tags',
                 'user:id,username,name,avatar_type',
@@ -59,7 +58,7 @@ final class Index extends Component
                 ->withCount(['views', 'reactions'])
                 ->published()
                 ->orderByDesc('published_at')
-                ->forLocale($this->locale)
+                ->forLocale($this->locale) // @phpstan-ignore-line
                 ->simplePaginate(20),
             'tags' => Cache::tags('tags')->remember(
                 key: 'tags',

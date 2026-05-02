@@ -7,6 +7,7 @@ namespace App\Models;
 use App\Contracts\ReactableInterface;
 use App\Contracts\ReplyInterface;
 use App\Contracts\SpamReportableContract;
+use App\Models\Concerns\HasRenderedBody;
 use App\Models\Traits\HasAuthor;
 use App\Models\Traits\HasPublicId;
 use App\Models\Traits\HasReplies;
@@ -25,6 +26,8 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Str;
+use Laravelcm\Sentinel\Contracts\Scannable;
+use Laravelcm\Sentinel\Traits\HasContentIssues;
 
 /**
  * @property-read int $id
@@ -38,14 +41,16 @@ use Illuminate\Support\Str;
  * @property-read Collection<int, SpamReport> $spamReports
  * @property-read ?Thread $solutionTo
  */
-final class Reply extends Model implements ReactableInterface, ReplyInterface, SpamReportableContract
+final class Reply extends Model implements ReactableInterface, ReplyInterface, Scannable, SpamReportableContract
 {
     use HasAuthor;
+    use HasContentIssues;
 
     /** @use HasFactory<ReplyFactory> */
     use HasFactory;
 
     use HasPublicId;
+    use HasRenderedBody;
     use HasReplies;
     use HasSpamReports;
     use Reactable;
@@ -75,7 +80,7 @@ final class Reply extends Model implements ReactableInterface, ReplyInterface, S
 
     public function excerpt(int $limit = 100): string
     {
-        return Str::limit(strip_tags((string) md_to_html($this->body)), $limit);
+        return Str::limit(md_to_text($this->body), $limit);
     }
 
     public function mentionedUsers(): array

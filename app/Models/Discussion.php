@@ -9,6 +9,7 @@ use App\Contracts\ReplyInterface;
 use App\Contracts\SpamReportableContract;
 use App\Contracts\SubscribeInterface;
 use App\Models\Builders\DiscussionQueryBuilder;
+use App\Models\Concerns\HasRenderedBody;
 use App\Models\Traits\HasAuthor;
 use App\Models\Traits\HasLocaleScope;
 use App\Models\Traits\HasPublicId;
@@ -28,6 +29,9 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Str;
+use Laravel\Scout\Searchable;
+use Laravelcm\Sentinel\Contracts\Scannable;
+use Laravelcm\Sentinel\Traits\HasContentIssues;
 use Spatie\Feed\Feedable;
 use Spatie\Feed\FeedItem;
 use Spatie\Sitemap\Contracts\Sitemapable;
@@ -51,15 +55,17 @@ use Spatie\Sitemap\Tags\Url;
  * @property-read Collection<int, Tag> $tags
  * @property-read Collection<int, Reaction> $reactions
  */
-final class Discussion extends Model implements Feedable, ReactableInterface, ReplyInterface, Sitemapable, SpamReportableContract, SubscribeInterface, Viewable
+final class Discussion extends Model implements Feedable, ReactableInterface, ReplyInterface, Scannable, Sitemapable, SpamReportableContract, SubscribeInterface, Viewable
 {
     use HasAuthor;
+    use HasContentIssues;
 
     /** @use HasFactory<DiscussionFactory> */
     use HasFactory;
 
     use HasLocaleScope;
     use HasPublicId;
+    use HasRenderedBody;
     use HasReplies;
     use HasSlug;
     use HasSpamReports;
@@ -68,6 +74,7 @@ final class Discussion extends Model implements Feedable, ReactableInterface, Re
     use InteractsWithViews;
     use Reactable;
     use RecordsActivity;
+    use Searchable;
 
     protected $guarded = [];
 
@@ -79,6 +86,22 @@ final class Discussion extends Model implements Feedable, ReactableInterface, Re
             ->latest()
             ->limit(50)
             ->get();
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function toSearchableArray(): array
+    {
+        return [
+            'id' => (string) $this->id,
+            'title' => $this->title,
+            'slug' => $this->slug,
+            'body' => mb_substr(md_to_text($this->body), 0, 5000),
+            'tags' => $this->tags->pluck('name')->toArray(),
+            'author' => $this->user->name,
+            'created_at' => $this->created_at->timestamp,
+        ];
     }
 
     public function newEloquentBuilder($query): DiscussionQueryBuilder
@@ -108,7 +131,7 @@ final class Discussion extends Model implements Feedable, ReactableInterface, Re
 
     public function excerpt(int $limit = 110): string
     {
-        return Str::limit(strip_tags((string) md_to_html($this->body)), $limit);
+        return Str::limit(md_to_text($this->body), $limit);
     }
 
     public function toFeedItem(): FeedItem

@@ -6,6 +6,7 @@ namespace App\Models;
 
 use App\Contracts\ReactableInterface;
 use App\Models\Builders\ArticleQueryBuilder;
+use App\Models\Concerns\HasRenderedBody;
 use App\Models\Traits\HasAuthor;
 use App\Models\Traits\HasLocaleScope;
 use App\Models\Traits\HasPublicId;
@@ -23,10 +24,14 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Str;
+use Laravel\Scout\Searchable;
+use Laravelcm\Sentinel\Contracts\Scannable;
+use Laravelcm\Sentinel\Traits\HasContentIssues;
 use Spatie\Feed\Feedable;
 use Spatie\Feed\FeedItem;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
+use Spatie\MediaLibrary\MediaCollections\Models\Media;
 use Spatie\Sitemap\Contracts\Sitemapable;
 use Spatie\Sitemap\Tags\Url;
 
@@ -38,7 +43,7 @@ use Spatie\Sitemap\Tags\Url;
  * @property-read string $body
  * @property-read bool $show_toc
  * @property-read bool $is_pinned
- * @property-read int $is_sponsored
+ * @property-read bool $is_sponsored
  * @property-read ?string $canonical_url
  * @property-read ?string $reason
  * @property-read ?int $tweet_id
@@ -56,18 +61,21 @@ use Spatie\Sitemap\Tags\Url;
  * @property-read Collection<int, Tag> $tags
  */
 #[ObservedBy(ArticleObserver::class)]
-final class Article extends Model implements Feedable, HasMedia, ReactableInterface, Sitemapable, Viewable
+final class Article extends Model implements Feedable, HasMedia, ReactableInterface, Scannable, Sitemapable, Viewable
 {
     use HasAuthor;
+    use HasContentIssues;
     use HasFactory;
     use HasLocaleScope;
     use HasPublicId;
+    use HasRenderedBody;
     use HasSlug;
     use HasTags;
     use InteractsWithMedia;
     use InteractsWithViews;
     use Reactable;
     use RecordsActivity;
+    use Searchable;
 
     protected $guarded = [];
 
@@ -98,6 +106,32 @@ final class Article extends Model implements Feedable, HasMedia, ReactableInterf
             ->latest('published_at')
             ->limit(50)
             ->get();
+    }
+
+    public function sentinelCanonicalUrl(): ?string
+    {
+        return $this->canonical_url;
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function toSearchableArray(): array
+    {
+        return [
+            'id' => (string) $this->id,
+            'title' => $this->title,
+            'slug' => $this->slug,
+            'body' => mb_substr(md_to_text($this->body), 0, 5000),
+            'tags' => $this->tags->pluck('name')->toArray(),
+            'author' => $this->user->name,
+            'published_at' => ($this->published_at ?? $this->created_at)->timestamp,
+        ];
+    }
+
+    public function shouldBeSearchable(): bool
+    {
+        return $this->isPublished();
     }
 
     public function toFeedItem(): FeedItem
@@ -144,15 +178,39 @@ final class Article extends Model implements Feedable, HasMedia, ReactableInterf
             ->singleFile()
             ->acceptsMimeTypes([
                 'image/jpg',
+                'image/jpeg',
                 'image/png',
                 'image/webp',
                 'image/avif',
             ]);
     }
 
+    public function registerMediaConversions(?Media $media = null): void
+    {
+        $this->addMediaConversion('webp')
+            ->performOnCollections('media')
+            ->format('webp')
+            ->quality(85);
+    }
+
+    public function getCoverImageUrl(): string
+    {
+        $media = $this->getFirstMedia('media');
+
+        if (! $media instanceof Media) {
+            return '';
+        }
+
+        if ($media->hasGeneratedConversion('webp')) {
+            return $media->getUrl('webp');
+        }
+
+        return $media->getUrl();
+    }
+
     public function excerpt(int $limit = 110): string
     {
-        return Str::limit(strip_tags((string) md_to_html($this->body)), $limit);
+        return Str::limit(md_to_text($this->body), $limit);
     }
 
     public function canonicalUrl(): string
@@ -197,12 +255,12 @@ final class Article extends Model implements Feedable, HasMedia, ReactableInterf
 
     public function isSponsored(): bool
     {
-        return ! $this->isNotSponsored();
+        return $this->sponsored_at !== null;
     }
 
-    public function isNotSponsored(): bool
+    public function isActivelySponsored(): bool
     {
-        return $this->sponsored_at === null;
+        return $this->is_sponsored;
     }
 
     public function isDeclined(): bool
@@ -282,6 +340,7 @@ final class Article extends Model implements Feedable, HasMedia, ReactableInterf
             'published_at' => 'datetime',
             'show_toc' => 'boolean',
             'is_pinned' => 'boolean',
+            'is_sponsored' => 'boolean',
         ];
     }
 }

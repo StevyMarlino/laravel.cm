@@ -27,6 +27,7 @@
                     </h3>
                     <ul class="mt-6 space-y-3">
                         <x-footer-link :title="__('global.navigation.about')" :href="route('about')" />
+                        <x-footer-link :title="__('global.navigation.changelog')" :href="route('changelog')" />
                         <x-footer-link :title="__('global.navigation.sponsors')" :href="route('sponsors')" />
                         <x-footer-link
                             :title="__('global.navigation.branding')"
@@ -56,11 +57,11 @@
                 </div>
                 <div class="mt-8 space-y-8">
                     <div class="flex items-center text-sm font-medium space-x-4 sm:space-x-6">
-                        <a href="https://discord.gg/KNp6brbyVD?utm_source=laravel.cm" target="_blank" class="inline-flex items-center gap-2 text-gray-400 hover:text-white">
+                        <a href="{{ route('discord') }}" target="_blank" class="inline-flex items-center gap-2 text-gray-400 hover:text-white">
                             <x-icon.discord class="size-5 text-[#5865F2]" aria-hidden="true" />
                             Discord
                         </a>
-                        <a href="https://t.me/laravelcameroun?utm_source=laravel.cm" target="_blank" class="inline-flex items-center gap-2 text-gray-400 hover:text-white">
+                        <a href="{{ route('telegram') }}" target="_blank" class="inline-flex items-center gap-2 text-gray-400 hover:text-white">
                             <x-icon.telegram class="size-5 text-[#34AADF]" aria-hidden="true" />
                             Telegram
                         </a>
@@ -97,12 +98,12 @@
                 {{ __('global.footer.copyright', ['date' => date('Y')]) }}
             </p>
             <div class="mt-4 flex items-center justify-center space-x-4 sm:mt-0 lg:justify-start">
-                <a href="https://github.com/laravelcm?utm_source=laravel.cm" target="_blank" class="text-gray-400 hover:text-gray-300">
+                <a href="https://github.com/laravelcm" target="_blank" class="text-gray-400 hover:text-gray-300">
                     <span class="sr-only">GitHub</span>
                     <x-icon.github class="size-5" aria-hidden="true" />
                 </a>
 
-                <a href="https://twitter.com/laravelcm?utm_source=laravel.cm" target="_blank" class="text-gray-400 hover:text-gray-300">
+                <a href="https://twitter.com/laravelcm" target="_blank" class="text-gray-400 hover:text-gray-300">
                     <span class="sr-only">Twitter</span>
                     <x-phosphor-x-logo class="size-5" aria-hidden="true" />
                 </a>
@@ -112,17 +113,17 @@
                     <x-phosphor-rss-bold class="size-5" aria-hidden="true" />
                 </a>
 
-                <a href="https://facebook.com/laravelcm?utm_source=laravel.cm" target="_blank" class="text-gray-400 hover:text-gray-300">
+                <a href="https://facebook.com/laravelcm" target="_blank" class="text-gray-400 hover:text-gray-300">
                     <span class="sr-only">Facebook</span>
                     <x-phosphor-facebook-logo-fill class="size-5" aria-hidden="true" />
                 </a>
 
-                <a href="https://www.linkedin.com/company/laravel-cameroun?utm_source=laravel.cm" target="_blank" class="text-gray-400 hover:text-gray-300">
+                <a href="https://www.linkedin.com/company/laravel-cameroun" target="_blank" class="text-gray-400 hover:text-gray-300">
                     <span class="sr-only">LinkedIn</span>
                     <x-phosphor-linkedin-logo-fill class="size-5" aria-hidden="true" />
                 </a>
 
-                <a href="https://www.youtube.com/channel/UCbQPQ8q31uQmuKtyRnATLSw?utm_source=laravel.cm" target="_blank" class="text-gray-400 hover:text-gray-300">
+                <a href="https://www.youtube.com/channel/UCbQPQ8q31uQmuKtyRnATLSw" target="_blank" class="text-gray-400 hover:text-gray-300">
                     <span class="sr-only">YouTube</span>
                     <x-phosphor-youtube-logo-fill class="size-5" aria-hidden="true" />
                 </a>

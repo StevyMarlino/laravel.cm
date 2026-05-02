@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Markdown\MarkdownRenderer;
 use App\Models\Discussion;
 use App\Models\Thread;
 use GrahamCampbell\Markdown\Facades\Markdown;
@@ -33,6 +34,27 @@ if (! function_exists('md_to_html')) {
     function md_to_html(string $markdown): RenderedContentInterface
     {
         return Markdown::convert($markdown);
+    }
+}
+
+if (! function_exists('md_render')) {
+    function md_render(string $markdown): string
+    {
+        return resolve(MarkdownRenderer::class)->render($markdown);
+    }
+}
+
+if (! function_exists('md_to_text')) {
+    function md_to_text(string $markdown): string
+    {
+        $text = preg_replace('/```[\s\S]*?```/', ' ', $markdown);
+        $text = preg_replace('/`[^`\n]+`/', ' ', (string) $text);
+        $text = preg_replace('/\[([^\]]+)\]\([^\)]+\)/', '$1', (string) $text);
+        $text = preg_replace('/#{1,6}\s+/', '', (string) $text);
+        $text = preg_replace('/[*_]{1,2}([^*_\n]+)[*_]{1,2}/', '$1', (string) $text);
+        $text = preg_replace('/!\[[^\]]*\]\([^\)]+\)/', '', (string) $text);
+
+        return strip_tags(mb_trim((string) $text));
     }
 }
 
@@ -102,5 +124,28 @@ if (! function_exists('isHolidayWeek')) {
         $holidayEnd = Date::createFromDate($now->year + 1, 1, 2)->endOfDay();
 
         return $now->between($holidayStart, $holidayEnd);
+    }
+}
+
+if (! function_exists('safe_previous_url')) {
+    function safe_previous_url(?string $fallback = null): string
+    {
+        $previous = url()->previous();
+        $fallback ??= route('home');
+
+        $appUrl = config('app.url');
+
+        if (! is_string($appUrl)) {
+            return $fallback;
+        }
+
+        $previousHost = parse_url($previous, PHP_URL_HOST);
+        $expectedHost = parse_url($appUrl, PHP_URL_HOST);
+
+        if (! is_string($previousHost) || ! is_string($expectedHost)) {
+            return $fallback;
+        }
+
+        return $previousHost === $expectedHost ? $previous : $fallback;
     }
 }

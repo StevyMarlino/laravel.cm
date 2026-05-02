@@ -19,10 +19,7 @@
     <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}" />
     @if ($title)
-        <title>
-            {{ $title }} | {{ __('global.site_name') }}
-            {{ is_active('home') ? '- '. __('pages/home.title') : '' }}
-        </title>
+        @php(seo()->title($title))
     @endif
 
     <x-seo::meta />
@@ -50,6 +47,9 @@
 
             gtag('config', 'G-VNZ1H578TL');
         </script>
+
+        <script defer data-domain="laravel.cm" src="https://analytics.universy.app/js/script.outbound-links.tagged-events.js"></script>
+        <script>window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>
     @endproduction
 
     <script>
@@ -63,10 +63,15 @@
     </script>
 </head>
 <body class="h-full font-sans text-gray-500 antialiased dark:text-gray-400 dark:bg-line-black selection:bg-primary-500 selection:text-white">
+    @persist('bb-banner')
+        <div id="bb-banner-container" class="fixed inset-x-0 top-0 z-50"></div>
+    @endpersist
+
     {{ $slot }}
 
     <x-notify::notify />
     <livewire:slide-over-panel />
+    <livewire:components.spotlight />
 
     @persist('toast')
         <flux:toast position="top end" />
@@ -78,9 +83,31 @@
     <script>
         document.addEventListener('livewire:init', () => {
             Livewire.on('theme-changed', (event) => {
-                Flux.appearance = Array.isArray(event) ? event[0] : event;
+                const value = Array.isArray(event) ? event[0] : event;
+                Flux.appearance = value === 'toggle'
+                    ? (Flux.appearance === 'dark' ? 'light' : 'dark')
+                    : value;
             });
         });
+
+        (function () {
+            const bbScript = document.createElement('script');
+            bbScript.async = true;
+            bbScript.src = 'https://media.bitterbrains.com/main.js?from=LARAVELCM&type=top';
+            document.body.appendChild(bbScript);
+
+            const container = document.getElementById('bb-banner-container');
+            const update = () => {
+                const banner = container.querySelector('#bb-banner');
+                const height = banner ? banner.getBoundingClientRect().height : 0;
+                document.documentElement.style.setProperty('--banner-height', height + 'px');
+            };
+
+            const observer = new MutationObserver(update);
+            observer.observe(container, { childList: true, subtree: true });
+
+            document.addEventListener('livewire:navigated', update);
+        })();
     </script>
 </body>
 </html>

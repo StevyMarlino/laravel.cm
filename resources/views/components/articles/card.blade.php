@@ -8,16 +8,15 @@
     'lg:grid lg:grid-cols-3 lg:items-start lg:gap-6 lg:space-y-0' => $isSummary
 ])>
     @php
-        $media = ! empty($article->getFirstMediaUrl('media'))
-            ? $article->getFirstMediaUrl('media')
-            : asset('images/socialcard.png')
+        $coverUrl = $article->getCoverImageUrl();
+        $media = $coverUrl !== '' ? $coverUrl : asset('images/socialcard.png');
     @endphp
 
     @if (! $isSummary)
         <div class="aspect-4/2 w-full rounded-lg bg-gray-100 overflow-hidden shadow-xs transition group-hover:opacity-80 dark:bg-gray-800">
             <img
                 loading="lazy"
-                class="rounded-lg object-cover shadow-xs group-hover:opacity-75"
+                class="size-full rounded-lg object-cover shadow-xs group-hover:opacity-75"
                 src="{{ $media }}"
                 alt="{{ $article->title }}"
             />
@@ -30,13 +29,13 @@
             'justify-between gap-4' => ! $isSummary,
             'flex-col justify-between gap-2' => $isSummary,
         ])>
-            @if ($article->tags->isNotEmpty())
-                <div class="flex items-center gap-2">
-                    @foreach ($article->tags as $tag)
-                        <x-tag :$tag />
-                    @endforeach
-                </div>
-            @endif
+            <div class="flex items-center gap-2">
+                @foreach ($article->tags as $tag)
+                    <x-tag :$tag />
+                @endforeach
+
+                <x-articles.sponsored :isSponsored="$article->isSponsored()" />
+            </div>
 
             <time
                 datetime="{{ $article->published_at->format('Y-m-d') }}"
@@ -52,7 +51,7 @@
             <span class="absolute inset-0"></span>
         </x-link>
         <p class="mt-3 line-clamp-4 text-gray-500 dark:text-gray-400">
-            {!! $article->excerpt(200) !!}
+            {{ $article->excerpt(200) }}
         </p>
     </div>
 </div>
